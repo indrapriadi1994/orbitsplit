@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>OrbitSplit — Stellar split-payment tracker</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:40px auto;padding:0 16px}
+input{width:100%;padding:10px;margin:8px 0}button{padding:10px 18px;cursor:pointer}
+pre{background:#111;color:#7f7;padding:16px;overflow:auto;border-radius:8px}</style></head>
+<body><h1>OrbitSplit tracker</h1>
+<p>Paste a Stellar <b>testnet</b> transaction hash to verify an atomic split
+payment directly from Horizon. No keys, no wallet connect — read-only.</p>
+<input id="hash" placeholder="Transaction hash (64 hex chars)">
+<button onclick="verify()">Verify on Horizon</button>
+<pre id="out">Waiting…</pre>
+<script>
+async function verify(){
+  const h=document.getElementById('hash').value.trim();
+  const out=document.getElementById('out');
+  if(!/^[0-9a-fA-F]{64}$/.test(h)){out.textContent='Invalid hash format.';return;}
+  out.textContent='Loading…';
+  try{
+    const tx=await (await fetch('https://horizon-testnet.stellar.org/transactions/'+h)).json();
+    const ops=await (await fetch(tx._links.operations.href)).json();
+    const pays=ops._embedded.records.filter(o=>o.type==='payment')
+      .map(o=>({to:o.to,amount:o.amount,asset:o.asset_type}));
+    out.textContent=JSON.stringify({successful:tx.successful,ledger:tx.ledger,
+      memo:tx.memo,payments:pays,
+      total:pays.reduce((a,p)=>a+parseFloat(p.amount),0)+' XLM'},null,2);
+  }catch(e){out.textContent='Error: '+e.message;}
+}
+</script></body></html>
