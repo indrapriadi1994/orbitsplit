@@ -1,0 +1,71 @@
+{
+  "network": "testnet",
+  "payer": "GDF5N6D4TLBQKQ7STTR2KOQA4JWOPFMZYGRNUNIDV5VUJSCQ7J5RKS3L",
+  "freelancer": "GCERSVU6CP42OQFE67HRQHL2G2HRVNC6APGT6COTVKIT3NV6BH4SNDQD",
+  "recipients": [
+    {
+      "account": "GBUTVQTRIIE4ZRODWBNJC757QNMQPZWWKFQIQQ72EX7V3RSI56NWKJE3",
+      "label": "design",
+      "xlm": "15"
+    },
+    {
+      "account": "GBTKDIKPXQCQEH42SFLJGYO2DGTQDYJOX7UUJEOIMSVKJ5W5GVGTCMOK",
+      "label": "dev",
+      "xlm": "7.5"
+    },
+    {
+      "account": "GBMVIWZQUWXDU6CJOKNG5IAB7BEEANFES55WNDUPNPM7NA3WRYYC3HN7",
+      "label": "ops",
+      "xlm": "7.5"
+    }
+  ],
+  "split_tx": {
+    "hash": "6480d32fbbe7db239b827a2573ed5e36e9f98f42329eb1d19353954e6a1eb8b4",
+    "successful": true,
+    "ledger": 6480746,
+    "memo": "OrbitSplit:payroll:dec",
+    "explorer": "https://stellar.expert/explorer/testnet/tx/6480d32fbbe7db239b827a2573ed5e36e9f98f42329eb1d19353954e6a1eb8b4"
+  },
+  "escrow": {
+    "hash": "8ea1befad8261c985e243b568a74b7a02c989faddc2e7174be0ae87ccbadf3e3",
+    "successful": true,
+    "ledger": 6480767,
+    "memo": "OrbitSplit:escrow",
+    "explorer": "https://stellar.expert/explorer/testnet/tx/8ea1befad8261c985e243b568a74b7a02c989faddc2e7174be0ae87ccbadf3e3",
+    "balance_id": "000000009aa135afbcf53b819ba28271c6fb213198984fbcc6bd91d02f0293dbc15844ee",
+    "amount_xlm": "5",
+    "deadline_unix": 1798513842
+  },
+  "claim_tx": {
+    "hash": "56d47fe2509d5c792fab0e4517174f13efac637bdb90035a635b68a763d5429f",
+    "successful": true,
+    "ledger": 6480786,
+    "memo": "OrbitSplit:claim",
+    "explorer": "https://stellar.expert/explorer/testnet/tx/56d47fe2509d5c792fab0e4517174f13efac637bdb90035a635b68a763d5429f"
+  },
+  "verified_split": {
+    "hash": "6480d32fbbe7db239b827a2573ed5e36e9f98f42329eb1d19353954e6a1eb8b4",
+    "successful": true,
+    "ledger": 6480746,
+    "memo": "OrbitSplit:payroll:dec",
+    "payments": [
+      {
+        "to": "GBUTVQTRIIE4ZRODWBNJC757QNMQPZWWKFQIQQ72EX7V3RSI56NWKJE3",
+        "amount": "15.0000000",
+        "asset": "native"
+      },
+      {
+        "to": "GBTKDIKPXQCQEH42SFLJGYO2DGTQDYJOX7UUJEOIMSVKJ5W5GVGTCMOK",
+        "amount": "7.5000000",
+        "asset": "native"
+      },
+      {
+        "to": "GBMVIWZQUWXDU6CJOKNG5IAB7BEEANFES55WNDUPNPM7NA3WRYYC3HN7",
+        "amount": "7.5000000",
+        "asset": "native"
+      }
+    ],
+    "total_paid_xlm": "30"
+  },
+  "note": "Submitted via Stellar Lab import (signed XDR) 28 Dec 2026; direct Horizon POST blocked by sandbox egress policy. Testnet only, no real funds."
+}
